@@ -52,19 +52,34 @@
   @media(max-width:900px){nav.links{display:none}.nav-phone span{display:none}.burger{display:flex}}
 
   /* hero */
-  .hero{position:relative;min-height:92vh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden}
-  .hero-bg{position:absolute;inset:0;background:url("assets/hero.jpg") center/cover no-repeat;transform:scale(1.04)}
-  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,11,14,.95) 0%,rgba(10,11,14,.72) 46%,rgba(10,11,14,.45) 100%),linear-gradient(0deg,var(--ink),transparent 55%)}
-  .hero-in{position:relative;z-index:2;max-width:720px}
-  .hero h1{font-size:clamp(2.6rem,6.4vw,5rem);font-weight:900;letter-spacing:-.03em;margin:.5rem 0 1.1rem}
+  .hero{position:relative;padding:clamp(70px,8vw,100px) 0 clamp(60px,7vw,90px);overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(60vw 60vw at 82% 12%,rgba(88,185,223,.16),transparent 60%),
+    radial-gradient(40vw 40vw at 8% 90%,rgba(88,185,223,.07),transparent 60%),var(--ink)}
+  .hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent)}
+  .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:3rem}}
+  .hero h1{font-size:clamp(2.7rem,6.6vw,5.1rem);font-weight:900;letter-spacing:-.035em;margin:1rem 0 1.1rem}
   .hero h1 em{font-style:normal;color:var(--ice)}
-  .hero p.lead{font-size:clamp(1.05rem,2vw,1.22rem);color:var(--muted);max-width:50ch;margin-bottom:2rem}
+  .hero p.lead{font-size:clamp(1.05rem,2vw,1.2rem);color:var(--muted);max-width:46ch;margin-bottom:2rem}
   .hero-cta{display:flex;gap:.9rem;flex-wrap:wrap;align-items:center}
-  .hero-meta{display:flex;gap:1.8rem;margin-top:2.6rem;flex-wrap:wrap}
-  .hero-meta .m{display:flex;flex-direction:column;gap:.1rem}
-  .hero-meta .m b{font-family:"Archivo";font-weight:800;font-size:1.5rem;color:var(--fog)}
-  .hero-meta .m span{font-size:.78rem;color:var(--muted2);letter-spacing:.04em}
-  .hero-meta .m .star{color:var(--ice)}
+  .hero-pills{display:flex;gap:.6rem;margin-top:2rem;flex-wrap:wrap}
+  .hero-pills span{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:999px;padding:.5em 1em;font-family:"Archivo";font-weight:700;font-size:.78rem;color:var(--fog)}
+  .hero-pills span i{width:7px;height:7px;border-radius:50%;background:var(--ice);font-style:normal}
+  /* visual collage */
+  .hv{position:relative;aspect-ratio:1/1;max-width:520px;margin-left:auto;width:100%}
+  @media(max-width:900px){.hv{margin:0 auto}}
+  .hv-main{position:absolute;inset:0 0 0 18%;border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 80px -36px rgba(0,0,0,.8)}
+  .hv-main img{width:100%;height:100%;object-fit:cover}
+  .hv-sub{position:absolute;left:0;bottom:12%;width:44%;aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:3px solid var(--ink2);box-shadow:0 24px 50px -24px rgba(0,0,0,.8)}
+  .hv-sub img{width:100%;height:100%;object-fit:cover}
+  .hv-chip{position:absolute;right:-4%;top:10%;background:rgba(21,23,28,.82);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:.8rem 1rem;box-shadow:0 20px 40px -22px rgba(0,0,0,.8)}
+  .hv-chip .st{color:var(--ice);font-size:.95rem;letter-spacing:1px}
+  .hv-chip b{display:block;font-family:"Archivo";font-weight:800;font-size:.9rem;color:var(--fog);margin-top:.1rem}
+  .hv-chip span{font-size:.72rem;color:var(--muted2)}
+  .hv-badge{position:absolute;right:8%;bottom:4%;width:92px;height:92px;border-radius:50%;background:linear-gradient(135deg,var(--ice),var(--ice-deep));color:#042029;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 18px 36px -18px rgba(0,0,0,.7);border:3px solid var(--ink)}
+  .hv-badge b{font-family:"Archivo";font-weight:900;font-size:1.3rem;line-height:1}
+  .hv-badge span{font-family:"Archivo";font-weight:700;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase}
 
   /* marquee strip */
   .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink2);overflow:hidden}
@@ -257,20 +272,29 @@
 <main id="top">
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="wrap hero-in">
-      <span class="kicker reveal">Blackpool · Est. 2016 · Mobile &amp; unit-based</span>
-      <h1 class="reveal">A finish you can see your <em>reflection</em> in.</h1>
-      <p class="lead reveal">Premium valeting, machine polishing, paint correction and long-life ceramic coatings — for every car from a daily runabout to a weekend showpiece. Build your booking online, day or night.</p>
-      <div class="hero-cta reveal">
-        <a href="#booking" class="btn btn-ice">Build your booking →</a>
-        <a href="tel:+447415693976" class="btn btn-ghost">Call or WhatsApp</a>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="kicker reveal">Blackpool · Est. 2016 · Mobile &amp; unit-based</span>
+        <h1 class="reveal">A finish you can see your <em>reflection</em> in.</h1>
+        <p class="lead reveal">Premium valeting, machine polishing, paint correction and long-life ceramic coatings — for every car from a daily runabout to a weekend showpiece. Build your booking online, day or night.</p>
+        <div class="hero-cta reveal">
+          <a href="#booking" class="btn btn-ice">Build your booking →</a>
+          <a href="tel:+447415693976" class="btn btn-ghost">Call or WhatsApp</a>
+        </div>
+        <div class="hero-pills reveal">
+          <span><i></i>From £50 inc VAT</span>
+          <span><i></i>9+ yrs in Blackpool</span>
+          <span><i></i>10-yr ceramic</span>
+          <span><i></i>24/7 booking</span>
+        </div>
       </div>
-      <div class="hero-meta reveal">
-        <div class="m"><b>From £50</b><span>Full valet, inc VAT</span></div>
-        <div class="m"><b>9+ yrs</b><span>Detailing in Blackpool</span></div>
-        <div class="m"><b>10&nbsp;yr</b><span>Ceramic coatings</span></div>
-        <div class="m"><b class="star">24/7</b><span>Online booking</span></div>
+      <div class="hero-visual reveal">
+        <div class="hv">
+          <div class="hv-main"><img src="assets/work1.jpg" alt="Red Mercedes convertible freshly detailed and ceramic-coated at Al's Detailing" fetchpriority="high"></div>
+          <div class="hv-sub"><img src="assets/work3.jpg" alt="Deep glossy paintwork after machine polishing"></div>
+          <div class="hv-chip"><span class="st">★★★★★</span><b>Blackpool's detailers</b><span>Trusted since 2016</span></div>
+          <div class="hv-badge"><b>10yr</b><span>Ceramic</span></div>
+        </div>
       </div>
     </div>
   </section>
